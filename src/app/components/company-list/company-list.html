@@ -1,0 +1,27 @@
+<h2>Company List</h2>
+<table border="1" width="100%" cellpadding="5" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Company Name</th>
+      <th>Email</th>
+      <th>Phone Number</th>
+      <th>Created At</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let company of companies; let i = index">
+      <td>{{ company.companyName }}</td>
+      <td>{{ company.email }}</td>
+      <td>{{ company.phoneNumber }}</td>
+      <td>{{ company.createdAt || '-' }}</td>
+      <td>
+        <button (click)="editCompany(i)">✏️</button>
+        <button (click)="deleteCompany(i)">🗑️</button>
+      </td>
+    </tr>
+    <tr *ngIf="companies.length === 0">
+      <td colspan="5" style="text-align:center;">No companies found.</td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,121 @@
+form {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 25px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h2 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 20px;
+}
+
+h3 {
+  color: #34495e;
+  margin-top: 25px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 5px;
+}
+
+h4 {
+  color: #2c3e50;
+  margin-top: 15px;
+}
+
+h5 {
+  color: #2c3e50;
+  margin-top: 10px;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: 600;
+  color: #555;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="date"],
+input[type="number"],
+select {
+  width: calc(100% - 20px);
+  padding: 8px 10px;
+  margin-top: 5px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+select {
+  background-color: #fff;
+}
+
+button {
+  background-color: #2980b9;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 10px;
+  margin-right: 10px;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #3498db;
+}
+
+button[type="submit"] {
+  background-color: #27ae60;
+}
+
+button[type="submit"]:hover {
+  background-color: #2ecc71;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #ddd;
+  margin: 20px 0;
+}
+
+div[ngfor] {
+  padding: 10px 0;
+}
+
+div[ngfor] > input,
+div[ngfor] > select {
+  width: calc(50% - 15px);
+  display: inline-block;
+  margin-right: 10px;
+}
+
+div[ngfor] > input:last-child,
+div[ngfor] > select:last-child {
+  margin-right: 0;
+}
+
+@media (max-width: 768px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="date"],
+  input[type="number"],
+  select {
+    width: 100%;
+  }
+  
+  div[ngfor] > input,
+  div[ngfor] > select {
+    width: 100%;
+    margin-right: 0;
+  }
+}

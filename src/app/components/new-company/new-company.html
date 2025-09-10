@@ -1,0 +1,54 @@
+<h2>New Company</h2>
+<form (ngSubmit)="saveCompany()">
+  <h3>Company Info</h3>
+  <label>Company Name *</label>
+  <input type="text" [(ngModel)]="company.companyName" name="companyName" required maxlength="50">
+  <br>
+  <label>Address</label>
+  <input type="text" [(ngModel)]="company.address" name="address">
+  <br>
+  <label>Email *</label>
+  <input type="email" [(ngModel)]="company.email" name="email" required maxlength="100">
+  <br>
+  <label>Phone Number *</label>
+  <input type="text" [(ngModel)]="company.phoneNumber" name="phoneNumber" required maxlength="15">
+  <br>
+
+  <h3>Employees</h3>
+  <div *ngFor="let emp of company.empInfo; let i = index">
+    <h4>Employee {{i+1}}</h4>
+    <label>Name *</label>
+    <input type="text" [(ngModel)]="emp.empName" name="empName{{i}}" required maxlength="25">
+    <label>Designation</label>
+    <select [(ngModel)]="emp.designation" name="designation{{i}}">
+      <option *ngFor="let d of designations" [value]="d">{{d}}</option>
+    </select>
+    <label>Join Date *</label>
+    <input type="date" [(ngModel)]="emp.joinDate" name="joinDate{{i}}" required max="{{today()}}">
+    <label>Email *</label>
+    <input type="email" [(ngModel)]="emp.email" name="empEmail{{i}}" required maxlength="100">
+    <label>Phone *</label>
+    <input type="text" [(ngModel)]="emp.phoneNumber" name="empPhone{{i}}" required maxlength="15">
+
+    <h5>Skills</h5>
+    <div *ngFor="let skill of emp.skillInfo; let j = index">
+      <select [(ngModel)]="skill.skillName" name="skillName{{i}}{{j}}" required>
+        <option *ngFor="let s of skillsList" [value]="s">{{s}}</option>
+      </select>
+      <input type="number" [(ngModel)]="skill.skillRating" name="skillRating{{i}}{{j}}" min="1" max="5" required>
+    </div>
+    <button type="button" (click)="addSkill(emp)">Add Skill</button>
+
+    <h5>Education</h5>
+    <div *ngFor="let edu of emp.educationInfo; let k = index">
+      <input type="text" [(ngModel)]="edu.instituteName" name="inst{{i}}{{k}}" placeholder="Institute" required maxlength="50">
+      <input type="text" [(ngModel)]="edu.courseName" name="course{{i}}{{k}}" placeholder="Course" required maxlength="25">
+      <input type="text" [(ngModel)]="edu.completedYear" name="year{{i}}{{k}}" placeholder="Month Year" required>
+    </div>
+    <button type="button" (click)="addEducation(emp)">Add Education</button>
+    <hr>
+  </div>
+  <button type="button" (click)="addEmployee()">Add Employee</button>
+  <br><br>
+  <button type="submit">Save Company</button>
+</form>
